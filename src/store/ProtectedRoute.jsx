@@ -1,10 +1,11 @@
 import { AuthContext } from "../log/Auth";
 import { useContext } from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { Navigate, Outlet } from "react-router-dom";
 
 export default function ProtectedRoute() {
-  const rot = useContext(AuthContext);
-  if (!rot) return <NavLink to={"/"} replace />;
+  const { user } = useContext(AuthContext);
+
+  if (!user) return <Navigate to="/" replace />;
 
   return <Outlet />;
 }
