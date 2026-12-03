@@ -12,13 +12,12 @@ export default function Products() {
     <div className="products-flex">
       {products.map((p) => (
         <section className="card" key={p.id}>
-          <img src={p.image} className="card-img-top" alt="kkkk" />
+          <img src={p.image} className="card-img-top" alt={p.name} />
           <div className="card-body">
             <h4 className="card-title">{p.name}</h4>
             <p className="card-text">{p.description}</p>
             <p className="card-text">{p.price}</p>
-            <a
-              href="#"
+            <button
               className="btn-solid theme-primary"
               onClick={() => {
                 localStorage.setItem("selected", JSON.stringify(p));
@@ -26,7 +25,7 @@ export default function Products() {
               }}
             >
               pay
-            </a>
+            </button>
           </div>
         </section>
       ))}

@@ -1,12 +1,32 @@
 import { FaShoppingCart } from "react-icons/fa";
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useCart } from "./CartContext";
+import { AuthContext } from "../log/Auth";
+import { useContext } from "react";
 
 const links = [
   { label: "Home", to: "/store" },
   { label: "Products", to: "/store/Products" },
   { label: "Cart", to: "/store/cart" },
 ];
+
+function LogoutButton() {
+  const navigate = useNavigate();
+  const { setUser } = useContext(AuthContext);
+
+  function logout() {
+    localStorage.removeItem("name");
+    localStorage.removeItem("email");
+    setUser(null);
+    navigate("/");
+  }
+
+  return (
+    <button className="logout" onClick={logout}>
+      logout
+    </button>
+  );
+}
 
 export function CartIcon({ count = 0 }) {
   return (
@@ -38,7 +58,11 @@ export default function Store() {
             </li>
           ))}
         </ul>
-        <CartIcon count={count} />
+
+        <div className="nav-actions">
+          <LogoutButton />
+          <CartIcon count={count} />
+        </div>
       </nav>
       <main className="store-main">
         <Outlet />

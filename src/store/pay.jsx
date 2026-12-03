@@ -19,7 +19,10 @@ export default function Pay() {
           <input
             type="number"
             min={1}
-            onChange={(e) => setQuantity(Number(e.target.value))}
+            value={quantity}
+            onChange={(e) =>
+              setQuantity(Math.max(1, Number(e.target.value) || 1))
+            }
           />
           <p className="card-text" style={{ fontSize: "20px" }}>
             price:{pays.price}{" "}

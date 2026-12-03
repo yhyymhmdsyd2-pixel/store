@@ -1,8 +1,7 @@
 import { useCart } from "./CartContext";
-import useProducts from "./useProducts";
 
 export default function Cart() {
-  const { items, removeFromCart, clearCart, updateQuantity } = useCart();
+  const { items, removeFromCart, clearCart, updateQuantity, total } = useCart();
   return (
     <div className="con-flex">
       <div className="products-flex">
@@ -40,6 +39,8 @@ export default function Cart() {
           </section>
         ))}
       </div>
+      {items.length > 0 && <h2 className="h2">Total : ${total}</h2>}
+
       {items.length > 1 && (
         <button
           onClick={() => clearCart()}

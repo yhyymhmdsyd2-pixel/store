@@ -30,12 +30,6 @@ export default function Log() {
       buttonlogoutRef.current.focus();
     }
   }
-  function logout() {
-    localStorage.removeItem("name");
-    localStorage.removeItem("email");
-    setUser(null);
-    navigate("/");
-  }
 
   useEffect(() => {
     nameRef.current.focus();
@@ -108,9 +102,6 @@ export default function Log() {
         onClick={handleButtonClick}
       >
         Login
-      </button>
-      <button className="log-button" ref={buttonlogoutRef} onClick={logout}>
-        logout
       </button>
     </div>
   );
