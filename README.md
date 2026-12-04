@@ -4,11 +4,9 @@ A small e-commerce front end built with **React**. Users sign in, browse cat bre
 
 **Live demo:** https://yhyymhmdsyd2-pixel.github.io/store/
 
-<!-- Add 2-3 screenshots here, for example:
-![Login](docs/login.png)
-![Products](docs/products.png)
-![Cart](docs/cart.png)
--->
+![Login](docs/login.jpg)
+![Products](docs/products.jpg)
+![Cart](docs/cart.jpg)
 
 > This is a learning project. Authentication is simulated in the browser and there is no backend or real payment.
 
